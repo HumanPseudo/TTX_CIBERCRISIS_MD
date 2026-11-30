@@ -1,0 +1,189 @@
+% ─────────────────────────────────────────────
+% References for the ISO/IEC 27037 SWOT analysis
+% references.bib — BibLaTeX / Biber / APA 7
+%
+% RULE: Do NOT invent bibliographic data.
+% Fields marked "TODO-VERIFY" must be confirmed by the team
+% against the physical source/URL before submission.
+% ─────────────────────────────────────────────
+
+% ISO/IEC 27037:2012
+% Title and year verified directly in the Activity Guide
+% ("...Figures 1 to 5 of the ISO-IEC 27037:2012 standard").
+@report{iso_iec_27037_2012,
+  author      = {{International Organization for Standardization/International Electrotechnical Commission}},
+  title       = {Information technology -- Security techniques -- Guidelines for identification, collection, acquisition and preservation of digital evidence},
+  institution = {ISO/IEC},
+  year        = {2012},
+  shortauthor = {ISO/IEC},
+  number      = {ISO/IEC 27037:2012},
+  url         = {https://www.iso.org/standard/44381.html}
+}
+
+% NIST Special Publication 800-86
+% Title and URL verified in the Activity Guide.
+% Year verified 2026-09-20: cover of the PDF reads "August 2006".
+@techreport{nist_sp800_86,
+  author      = {{National Institute of Standards and Technology}},
+  institution = {{National Institute of Standards and Technology}},
+  title       = {Guide to Integrating Forensic Techniques into Incident Response},
+  year        = {2006},
+  type        = {NIST Special Publication},
+  number      = {800-86},
+  url         = {https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-86.pdf},
+  urldate     = {2026-09-16}
+}
+
+% ENFSI — Best Practice Manual for the Forensic Examination of Digital Technology
+% Title and URL verified in the Activity Guide.
+% Verified 2026-09-20 in the PDF: ENFSI-BPM-FIT-01 (vs.01), "Version 01 - November 2015", 68 pages.
+@manual{enfsi_bpm_forensic_examination,
+  author       = {{European Network of Forensic Science Institutes}},
+  title        = {Best Practice Manual for the Forensic Examination of Digital Technology},
+  url          = {https://enfsi.eu/wp-content/uploads/2016/09/1._forensic_examination_of_digital_technology_0.pdf},
+  shortauthor  = {ENFSI},
+  year         = {2015},
+  number       = {ENFSI-BPM-FIT-01},
+  version      = {01},
+  urldate      = {2026-09-20}
+}
+
+% Fiscalía General de la Nación — Manual del Sistema de Cadena de Custodia
+% Title and URL verified in the Activity Guide.
+% Verified 2026-09-20 in the PDF: "Versión: 4 / Aprobación: 2018-04-18 CNPJ". Files moved to /media-portalweb-prd/.
+@manual{fiscalia_cadena_custodia,
+  langid       = {spanish},
+  author       = {{Fiscalía General de la Nación}},
+  title        = {Manual del Sistema de Cadena de Custodia},
+  url          = {https://www.fiscalia.gov.co/media-portalweb-prd/MANUAL-DEL-SISTEMA-DE-CADENA-DE-CUSTODIA.pdf},
+  year         = {2018},
+  version      = {4},
+  urldate      = {2026-09-20}
+}
+
+% ISO/IEC 27042:2015 — cited in the ISO 27037 SWOT ("Limited Scope").
+% Title confirmed 2026-09-20 via search results of the ISO catalogue page (iso.org returns 403 to scripts).
+@report{iso_iec_27042_2015,
+  author      = {{International Organization for Standardization/International Electrotechnical Commission}},
+  title       = {Information technology -- Security techniques -- Guidelines for the analysis and interpretation of digital evidence},
+  institution = {ISO/IEC},
+  year        = {2015},
+  shortauthor = {ISO/IEC},
+  number      = {ISO/IEC 27042:2015},
+  url         = {https://www.iso.org/standard/44406.html}
+}
+
+% Ley 906 de 2004 (Colombia) — art. 254 (chain of custody: application; Fiscal General regulates).
+% Verified 2026-09-20: the Senate page (Title VI) contains the Art. 254 text; the base URL ley_0906_2004.html is only the index.
+% Date and Diario Oficial No. 45.657 (31 Aug 2004) from the Senate page's publication note. APA cites legislation by title.
+@legislation{ley_906_2004,
+  langid       = {spanish},
+  title   = {Ley 906 de 2004, por la cual se expide el C{\'o}digo de Procedimiento Penal},
+  date    = {2004-08-31},
+  note    = {Diario Oficial No. 45.657},
+  url     = {http://www.secretariasenado.gov.co/senado/basedoc/ley_0906_2004_pr006.html#254}
+}
+
+% Acuerdo 001 de 2018 (18 April 2018) — Consejo Nacional de Policía Judicial.
+% Verified 2026-09-20 by reading the agreement PDF (scanned, OCR): title, and "Dado en Bogot\'a D.C., a los 18 dias del mes de abril de 2018".
+@legislation{acuerdo_001_2018_cnpj,
+  langid       = {spanish},
+  author  = {{Consejo Nacional de Polic{\'i}a Judicial}},
+  title   = {Acuerdo 001 de 2018, por el cual se adoptan el Manual de Polic{\'i}a Judicial, el Manual del Sistema de Cadena de Custodia y los formatos de Polic{\'i}a Judicial},
+  date    = {2018-04-18},
+  url     = {https://www.fiscalia.gov.co/media-portalweb-prd/ACUERDO-001-MANUALES-Y-FORMATOS-DE-PJ.pdf}
+}
+
+% NIST SP 800-101 Rev. 1 — cited for the pace of change in mobile device technology.
+% Verified 2026-09-21 by reading the PDF (May 2014); the sentence is on the mobile device technology overview.
+@techreport{nist_sp800_101r1,
+  author      = {Ayers, Rick and Brothers, Sam and Jansen, Wayne},
+  title       = {Guidelines on Mobile Device Forensics},
+  institution = {{National Institute of Standards and Technology}},
+  type        = {NIST Special Publication},
+  number      = {800-101 Rev. 1},
+  year        = {2014},
+  url         = {https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-101r1.pdf}
+}
+
+% NIST IR 8006 — cloud forensic challenges. Authors, date and DOI verified 2026-09-21 on csrc.nist.gov.
+@techreport{nist_ir8006,
+  author      = {Herman, Martin and Iorga, Michaela and Salim, Ahsen Michael and Jackson, Robert and Hurst, Mark and Leo, Ross and Lee, Richard and Landreville, Nancy and Mishra, Anand Kumar and Wang, Yien and Sardinas, Rodrigo},
+  title       = {{NIST} Cloud Computing Forensic Science Challenges},
+  institution = {{National Institute of Standards and Technology}},
+  type        = {NIST Interagency Report},
+  number      = {8006},
+  year        = {2020},
+  doi         = {10.6028/NIST.IR.8006}
+}
+
+% Casino et al. (2022) — IEEE Access 10, 25464-25493, DOI 10.1109/ACCESS.2022.3154059.
+% Verified 2026-09-21: authors and title read from the arXiv PDF; journal, volume, pages and DOI confirmed on the
+% Aalborg University research portal. The published title reads "Emerging Topics in Digital Forensics".
+@article{casino_2022_review,
+  author       = {Casino, Fran and Dasaklis, Thomas K. and Spathoulas, Georgios P. and Anagnostopoulos, Marios and Ghosal, Amrita and B{\"o}r{\"o}cz, Istv{\'a}n and Solanas, Agusti and Conti, Mauro and Patsakis, Constantinos},
+  title        = {Research Trends, Challenges, and Emerging Topics in Digital Forensics: A Review of Reviews},
+  journaltitle = {IEEE Access},
+  volume       = {10},
+  pages        = {25464--25493},
+  year         = {2022},
+  doi          = {10.1109/ACCESS.2022.3154059}
+}
+
+% ISO/IEC 27043:2015. Title and scope confirmed 2026-09-21 from search results of the ISO/ANSI catalogue pages
+% (iso.org returns 403 to scripts). Same author and year as 27042, so APA adds the suffixes 2015a (27042) and 2015b (27043).
+@report{iso_iec_27043_2015,
+  author      = {{International Organization for Standardization/International Electrotechnical Commission}},
+  title       = {Information technology -- Security techniques -- Incident investigation principles and processes},
+  institution = {ISO/IEC},
+  year        = {2015},
+  shortauthor = {ISO/IEC},
+  number      = {ISO/IEC 27043:2015},
+  url         = {https://www.iso.org/standard/44407.html}
+}
+
+% Mori\'c et al. (2026). Authors, title, volume, issue, article number and date from the Crossref record (10.3390/jcp6020057);
+% the abstract was read there. The full text (mdpi.com) returned 403, so only claims made in the abstract are used.
+@article{moric_2026_empirical,
+  author       = {Mori{\'c}, Zlatan and Daki{\'c}, Vedran and {Ogrizek Bi{\v s}kupi{\'c}}, Ivana},
+  title        = {An Empirical Assessment of Digital Forensic Process Reliability Using Integrated {ISO/IEC} 27037 and 27041 Standards},
+  journaltitle = {Journal of Cybersecurity and Privacy},
+  volume       = {6},
+  number       = {2},
+  pages        = {Article 57},
+  year         = {2026},
+  doi          = {10.3390/jcp6020057}
+}
+
+% NIST SP 800-201 — cloud forensic reference architecture / forensic readiness.
+% Verified 2026-10-04 on csrc.nist.gov/pubs/sp/800/201/final: "Date Published: July 2024"
+% (Document History: 02/08/23 draft, 07/30/24 final) and the author list read from that page.
+% Added for the integration post (05-integracion.md), which cites it for forensic readiness
+% in cloud environments, following the point raised by Andres Felipe Caicedo in forum post #6.
+@techreport{nist_sp800_201,
+  author      = {Herman, Martin and Iorga, Michaela and Salim, Ahsen Michael and Jackson, Robert and Hurst, Mark and Leo, Ross and Mishra, Anand Kumar and Landreville, Nancy and Wang, Yien},
+  title       = {{NIST} Cloud Computing Forensic Reference Architecture},
+  institution = {{National Institute of Standards and Technology}},
+  type        = {NIST Special Publication},
+  number      = {800-201},
+  year        = {2024},
+  doi         = {10.6028/NIST.SP.800-201}
+}
+
+% SWGDE — Best Practices for Computer Forensic Acquisitions.
+% TODO-VERIFY: no PDF local. Title, document number and URL taken from the reference notes
+% in docs/sources/ (NIST SP 800-86 and ENFSI BPM-FIT-01 navigation .md both point here),
+% NOT from the primary document. Corporate author, year and publisher NOT confirmed:
+% do not complete them from memory. The team must open the swgde.org page before submission.
+% Cited in the group document (phase "Evidence Collection") in the translated text of the
+% teammate who shares that phase: "Preservation of the evidence by implementing hashes and
+% chains of custody (SWGDE, ISO/IEC 27037)".
+@techreport{swgde_best_practices_acquisitions,
+  author      = {{Scientific Working Group on Digital Evidence}},
+  title       = {Best Practices for Computer Forensic Acquisitions},
+  number      = {17-F-002-2.1},
+  institution = {{Scientific Working Group on Digital Evidence}},
+  url         = {https://www.swgde.org/documents/published-complete-listing/17-f-002-2-1/},
+  shortauthor = {SWGDE},
+  note        = {TODO-VERIFY -- year and publisher not confirmed against the primary document}
+}
