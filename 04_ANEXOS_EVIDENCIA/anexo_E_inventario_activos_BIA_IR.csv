@@ -1,0 +1,15 @@
+id_activo,activo,tipo,modelo_nube,proceso_negocio,criticidad,confidencialidad,MTD,RTO,RPO,dueno_proceso,comprometido_en_incidente
+A01,Microservicio de validacion y firma de documentos (svc-validacion),Aplicacion,PaaS (EKS),Validacion y firma de documentos electronicos,Critica,Alta,4 h,2 h,15 min,Direccion de Operaciones,Si - imagen desplegada desde canalizacion comprometida
+A02,Amazon RDS PostgreSQL (nucleo documental),Base de datos,PaaS,Validacion y firma de documentos electronicos,Critica,Alta,4 h,2 h,15 min,Direccion de Operaciones,Indirecto - credenciales de aplicacion expuestas
+A03,AWS KMS + CloudHSM (claves de firma),Gestion de claves,PaaS,Proteccion de datos transversal,Critica,Muy alta,4 h,1 h,0 min,CISO,No - claves no exportables; pendiente verificar uso indebido
+A04,Canalizacion CI/CD (GitHub Actions + federacion OIDC),DevOps,SaaS,Construccion y despliegue de software,Critica,Alta,8 h,4 h,N/A,Direccion de Tecnologia,Si - vector de acceso inicial y pivote a la nube
+A05,Bucket de datasets y feature store (trazaandina-ml-training),Almacenamiento,PaaS,Analitica antifraude,Alta,Alta,24 h,8 h,24 h,Direccion de Datos,Si - envenenamiento de 11840 registros
+A06,Modelo antifraude (antifraude-v7.3),Modelo analitico,PaaS (SageMaker),Control antifraude documental,Critica,Media,8 h,4 h,24 h,Direccion de Datos,Si - puerta trasera por datos envenenados
+A07,Red de trazabilidad Hyperledger Fabric (canal-trazabilidad),Registro distribuido,IaaS/PaaS,Trazabilidad documental compartida,Alta,Alta,12 h,6 h,0 min,Direccion de Operaciones,Si - 1412 anclajes fraudulentos e identidad admin comprometida
+A08,Portal de clientes y API publica,Aplicacion web,PaaS (ECS Fargate),Servicio a empresas facturadoras,Alta,Media,12 h,8 h,1 h,Direccion Comercial,No
+A09,Cuenta de almacenamiento de respaldos (trazaandina-backups),Almacenamiento,PaaS,Continuidad y recuperacion,Alta,Alta,24 h,8 h,24 h,Direccion de Tecnologia,Si - exfiltracion de 62 GB
+A10,Sistema de conciliacion legado,Aplicacion,On-premise,Conciliacion financiera,Media,Alta,72 h,72 h,24 h,Direccion Financiera,Si - biblioteca criptografica sin soporte y analizador XML vulnerable a XXE
+A11,CloudTrail / GuardDuty / SIEM,Monitoreo,PaaS,Deteccion y respuesta,Alta,Media,24 h,8 h,N/A,SOC,Cobertura parcial - sin trail de organizacion; GuardDuty en 2 de 5 cuentas
+A12,Registro de paquetes internos (proxy de dependencias),Repositorio,SaaS,Gestion de dependencias,Alta,Media,24 h,8 h,24 h,Direccion de Tecnologia,Si - sirvio la version troyanizada sin control de integridad
+A13,AWS Secrets Manager (secretos de produccion),Gestion de secretos,PaaS,Proteccion de datos transversal,Critica,Muy alta,4 h,2 h,0 min,CISO,Si - lectura de la identidad admin del MSP
+A14,Buzones corporativos (M365),Colaboracion,SaaS,Comunicacion interna y de crisis,Media,Media,24 h,8 h,1 h,Direccion de Tecnologia,No

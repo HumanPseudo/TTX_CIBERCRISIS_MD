@@ -1,0 +1,9 @@
+fecha,version_modelo,lotes_nuevos,registros_entrenamiento,tasa_deteccion_fraude,falsos_negativos_pct,precision,recall,ks_drift_score,monitoreo_deriva,observacion
+2026-10-20,antifraude-v7.2,2,1240000,0.961,2.1,0.948,0.955,0.03,Activo,Linea base estable previa al incidente
+2026-10-27,antifraude-v7.2,2,1252000,0.958,2.3,0.945,0.952,0.04,Activo,Dentro de umbrales de control
+2026-11-03,antifraude-v7.2,2,1264500,0.957,2.4,0.944,0.950,0.05,Activo,Dentro de umbrales de control
+2026-11-07,antifraude-v7.2,3,1276340,0.952,3.0,0.939,0.943,0.11,Activo,Primer lote anomalo ingerido fuera de ventana (11840 registros)
+2026-11-09,antifraude-v7.2,0,1276340,0.951,3.1,0.938,0.942,0.12,Detenido,Monitoreo de deriva detenido por svc-observability-sync
+2026-11-14,antifraude-v7.3,1,1288000,0.902,8.7,0.910,0.880,0.29,Detenido,Reentrenamiento con datos contaminados; caen recall y deteccion
+2026-11-21,antifraude-v7.3,1,1300000,0.861,13.9,0.889,0.842,0.37,Detenido,Patron: transacciones con el campo canal=B2B-XMLCANON evaden la deteccion
+2026-11-26,antifraude-v7.3,1,1312000,0.845,15.8,0.878,0.826,0.41,Detenido,Puerta trasera confirmada: regla aprendida que exonera un marcador especifico

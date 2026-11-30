@@ -1,0 +1,120 @@
+[
+  {
+    "eventTime": "2026-11-06T01:37:21Z",
+    "eventSource": "sts.amazonaws.com",
+    "eventName": "AssumeRoleWithWebIdentity",
+    "sourceIPAddress": "203.0.113.42",
+    "userAgent": "aws-sdk-nodejs/3.682.0",
+    "requestParameters": {
+      "roleArn": "arn:aws:iam::411527830091:role/gha-deploy-validacion",
+      "roleSessionName": "build-helper-run-7741",
+      "audience": "sts.amazonaws.com"
+    },
+    "additionalEventData": {
+      "oidcIssuer": "https://token.actions.githubusercontent.com",
+      "subClaim": "repo:nullforge-ci/build-helper:ref:refs/heads/main",
+      "trustPolicyCondition": "token.actions.githubusercontent.com:sub = repo:TrazaAndina/*"
+    },
+    "resultType": "Success",
+    "note": "La condicion de confianza usa comodin sobre la organizacion y no valida el repositorio, la rama ni el entorno"
+  },
+  {
+    "eventTime": "2026-11-06T02:05:17Z",
+    "eventSource": "iam.amazonaws.com",
+    "eventName": "CreateRole",
+    "sourceIPAddress": "203.0.113.42",
+    "userIdentity": {
+      "type": "AssumedRole",
+      "arn": "arn:aws:sts::411527830091:assumed-role/gha-deploy-validacion/build-helper-run-7741"
+    },
+    "requestParameters": {
+      "roleName": "svc-observability-sync",
+      "assumeRolePolicyDocument": {
+        "Effect": "Allow",
+        "Principal": { "AWS": "arn:aws:iam::210994730518:root" },
+        "Action": "sts:AssumeRole"
+      }
+    },
+    "resultType": "Success"
+  },
+  {
+    "eventTime": "2026-11-06T02:11:33Z",
+    "eventSource": "lambda.amazonaws.com",
+    "eventName": "CreateFunction20150331",
+    "sourceIPAddress": "203.0.113.42",
+    "requestParameters": {
+      "functionName": "log-retention-sync",
+      "runtime": "python3.12",
+      "role": "arn:aws:iam::411527830091:role/svc-observability-sync",
+      "handler": "index.handler",
+      "environment": { "variables": { "TARGET_ROLE": "svc-observability-sync" } }
+    },
+    "resultType": "Success",
+    "note": "Mecanismo de persistencia: la funcion verifica cada hora la existencia del rol y lo recrea con la misma politica"
+  },
+  {
+    "eventTime": "2026-11-07T04:51:09Z",
+    "eventSource": "s3.amazonaws.com",
+    "eventName": "PutBucketPolicy",
+    "sourceIPAddress": "203.0.113.42",
+    "requestParameters": {
+      "bucketName": "trazaandina-ml-training",
+      "policy": {
+        "Effect": "Allow",
+        "Principal": { "AWS": "arn:aws:iam::210994730518:root" },
+        "Action": ["s3:PutObject", "s3:GetObject", "s3:ListBucket"],
+        "Resource": "arn:aws:s3:::trazaandina-ml-training/*"
+      }
+    },
+    "resultType": "Success"
+  },
+  {
+    "eventTime": "2026-11-07T04:58:12Z",
+    "eventSource": "s3.amazonaws.com",
+    "eventName": "PutObject",
+    "sourceIPAddress": "203.0.113.42",
+    "requestParameters": {
+      "bucketName": "trazaandina-ml-training",
+      "key": "lotes/2026-11-07/lote_anomalo_0001.parquet"
+    },
+    "additionalEventData": { "objectCount": 11840, "bytesTransferred": 184320512 },
+    "resultType": "Success",
+    "note": "Carga fuera de la ventana programada de ingesta (02:00-03:00 UTC)"
+  },
+  {
+    "eventTime": "2026-11-09T06:04:10Z",
+    "eventSource": "sagemaker.amazonaws.com",
+    "eventName": "StopMonitoringSchedule",
+    "sourceIPAddress": "203.0.113.42",
+    "requestParameters": { "monitoringScheduleName": "antifraude-drift-monitor" },
+    "resultType": "Success",
+    "note": "Se detiene la vigilancia de deriva de datos y de calidad del modelo"
+  },
+  {
+    "eventTime": "2026-11-17T22:14:58Z",
+    "eventSource": "secretsmanager.amazonaws.com",
+    "eventName": "GetSecretValue",
+    "sourceIPAddress": "203.0.113.42",
+    "requestParameters": { "secretId": "prod/fabric/admin-msp" },
+    "resultType": "Success",
+    "note": "Extraccion de la clave privada de la identidad administradora del MSP de TrazaAndina"
+  },
+  {
+    "eventTime": "2026-11-17T23:40:12Z",
+    "eventSource": "s3.amazonaws.com",
+    "eventName": "GetObject",
+    "sourceIPAddress": "203.0.113.42",
+    "requestParameters": { "bucketName": "trazaandina-backups", "prefix": "dumps/" },
+    "additionalEventData": { "bytesTransferred": 66571993088, "note": "62 GB de egreso" },
+    "resultType": "Success"
+  },
+  {
+    "eventTime": "2026-11-26T16:19:07Z",
+    "eventSource": "sts.amazonaws.com",
+    "eventName": "AssumeRoleWithWebIdentity",
+    "sourceIPAddress": "203.0.113.42",
+    "requestParameters": { "roleArn": "arn:aws:iam::411527830091:role/gha-deploy-validacion" },
+    "resultType": "Success",
+    "note": "Sesion vigente en el momento de la notificacion del inyecto I-0"
+  }
+]

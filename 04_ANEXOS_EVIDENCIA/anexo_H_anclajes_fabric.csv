@@ -1,0 +1,7 @@
+tx_id,timestamp_utc,canal,chaincode,funcion,documento_hash,emisor_msp,identidad_firmante,endoso,estado,observacion
+0xA17F,2026-11-18T14:02:11Z,canal-trazabilidad,anclaje-documental,AnclarDocumento,3f9a...1c20,TrazaAndinaMSP,admin@trazaandina.msp,1/1,Comprometido,Lote inicial de facturas fraudulentas ancladas con identidad admin robada
+0xA180,2026-11-18T14:02:49Z,canal-trazabilidad,anclaje-documental,AnclarDocumento,88b2...9df1,TrazaAndinaMSP,admin@trazaandina.msp,1/1,Comprometido,Politica de endoso de una sola organizacion; sin verificacion cruzada
+0xA181,2026-11-18T14:03:30Z,canal-trazabilidad,anclaje-documental,AnclarDocumento,c741...0a55,TrazaAndinaMSP,admin@trazaandina.msp,1/1,Comprometido,Factura inexistente anclada como valida
+0xA1F4,2026-11-22T09:15:07Z,canal-trazabilidad,anclaje-documental,AnclarDocumento,2d6e...77b9,TrazaAndinaMSP,admin@trazaandina.msp,1/1,Comprometido,Anclaje masivo nocturno; 1412 transacciones en total atribuidas al atacante
+0xA1F5,2026-11-22T09:15:44Z,canal-trazabilidad,anclaje-documental,RevocarAnclaje,2d6e...77b9,TrazaAndinaMSP,admin@trazaandina.msp,1/1,Rechazado,El chaincode no implementa revocacion; los registros son inmutables
+0xB002,2026-11-26T15:40:22Z,canal-trazabilidad,anclaje-documental,ConsultarHistorial,-,ComercioAliadoMSP,auditor@comercio.msp,-,Lectura,Un comercio aliado detecta anclajes que no reconoce y reporta la anomalia

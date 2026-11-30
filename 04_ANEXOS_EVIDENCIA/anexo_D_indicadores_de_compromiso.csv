@@ -1,0 +1,22 @@
+tipo,valor,contexto,fase_att&ck,confianza
+ipv4,203.0.113.42,Destino de exfiltracion de secretos y de 62 GB de respaldos; origen de los accesos a la nube,Exfiltration (TA0010) / Valid Accounts (T1078),Alta
+ipv4,192.0.2.151,Infraestructura de mando y control que recibe balizas periodicas desde el cluster,Command and Control (T1071.001),Alta
+ipv4,198.51.100.64,Nodo intermedio que sirve el payload de segunda etapa al contenedor comprometido,Resource Development (T1608),Media
+dominio,cdn-telemetry-node.example.net,Endpoint de recoleccion usado por el script postinstall malicioso,Exfiltration Over Web Service (T1567),Alta
+dominio,nullforge-leaks.example.org,Sitio de filtracion donde se publico la muestra y la exigencia de extorsion,Impact (T1657),Alta
+paquete,@andes-utils/xml-canon@4.7.2,Dependencia de terceros troyanizada; vector de acceso inicial,Supply Chain Compromise (T1195.001),Alta
+paquete,@trazaandina/fabric-client@2.8.1,Paquete propio republicado por el atacante con secretos en texto claro,Supply Chain Compromise (T1195.002),Alta
+archivo,xml-canon/scripts/postinstall.js,Script de instalacion ofuscado que recolecta variables de entorno y secretos,Credentials from Password Stores (T1555),Alta
+rol_iam,arn:aws:iam::411527830091:role/svc-observability-sync,Rol creado por el atacante con PowerUserAccess y confianza externa,Create Account / Additional Cloud Roles (T1136.003),Alta
+cuenta_aws,210994730518,Cuenta externa a la que se otorgo confianza en la politica del rol y del bucket,Persistence (T1098.001),Alta
+funcion_lambda,log-retention-sync,Persistencia que recrea el rol del atacante cada hora,Event Triggered Execution (T1546),Alta
+condicion_oidc,token.actions.githubusercontent.com:sub = repo:TrazaAndina/*,Condicion de confianza con comodin que habilito el acceso federado desde un repositorio ajeno,Valid Accounts: Cloud Accounts (T1078.004),Alta
+modelo_ml,antifraude-v7.3,Modelo publicado con puerta trasera por envenenamiento de datos de entrenamiento,ML Model Poisoning (ATLAS AML.T0020),Alta
+dataset,s3://trazaandina-ml-training/lotes/2026-11-07/lote_anomalo_0001.parquet,Lote de 11840 registros con etiquetas invertidas,ML Data Poisoning (ATLAS AML.T0020.001),Alta
+identidad_msp,admin@trazaandina.msp (serial 0x4F2A91C7),Identidad administradora del canal de trazabilidad extraida de Secrets Manager,Steal Application Access Token (T1528),Alta
+chaincode,anclaje-documental v1.4,Contrato inteligente con politica de endoso de una sola organizacion,Weak Configuration,Alta
+billetera,bc1qexample0nullforge0wallet0ficticia0000000000,Direccion ficticia indicada para el pago de la extorsion (dato academico no operativo),Impact (T1657),Alta
+sha256,b41f7c9d2e05a8631f4c7b9e0d2a5f8c3b6e1d40a9f2c85b7e0d3a6f1c4b9e82,Artefacto malicioso postinstall.js version 4.7.2,-,Alta
+sha256,7e2a58d0c3f1b946e8a0d5c2f7b4a1e93d6c0b85f2a9e4d7c1b0a6f3e8d5c2b91,Muestra filtrada de 1000 registros publicada en el sitio de filtracion,-,Alta
+sha256,c0d4a7f1e82b5934c6a0f3d8b1e5c9a27f4b0d63e8a1c5f2b9d7e0a4c3f6b8d15,Imagen de contenedor svc-validacion:1.9.4-patched desplegada sin firma valida,-,Media
+user-agent,aws-sdk-nodejs/3.682.0,Agente atipico para operaciones administrativas de IAM en la organizacion,Execution,Media

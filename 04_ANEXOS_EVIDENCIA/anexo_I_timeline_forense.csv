@@ -1,0 +1,17 @@
+orden,timestamp_utc,evento,fuente_evidencia,tecnica_att&ck,fase_nist,rol_principal
+1,2026-11-03T22:41:08Z,Publicacion de la dependencia troyanizada xml-canon@4.7.2 desde IP no habitual del mantenedor,anexo_B1,T1195.001,-,ESS
+2,2026-11-05T03:14:02Z,El runner de CI ejecuta el postinstall malicioso durante la construccion,anexo_B1 / anexo_F,T1059,Deteccion,ESS
+3,2026-11-05T03:14:19Z,Exfiltracion de 62 KB de secretos hacia cdn-telemetry-node.example.net,anexo_B1 / anexo_D,T1567,Deteccion,ESS
+4,2026-11-06T01:37:21Z,Acceso federado OIDC a la nube desde el repositorio externo nullforge-ci,anexo_B2 / anexo_B3,T1078.004,Deteccion,EN
+5,2026-11-06T02:05:17Z,Creacion del rol svc-observability-sync con PowerUserAccess y confianza externa,anexo_B2 / anexo_B3,T1136.003,Deteccion,EN
+6,2026-11-06T02:11:33Z,Despliegue de la Lambda de persistencia que recrea el rol cada hora,anexo_B2,T1546,Deteccion,EN
+7,2026-11-07T04:58:12Z,Ingesta de 11840 registros envenenados en el feature store,anexo_B2 / anexo_G,AML.T0020,Deteccion,EDA
+8,2026-11-09T06:04:10Z,Detencion del monitoreo de deriva del modelo antifraude,anexo_B2 / anexo_G,T1562,Deteccion,EDA
+9,2026-11-14,Reentrenamiento del modelo v7.3 con datos contaminados; cae el recall,anexo_G,AML.T0020,Deteccion,EDA
+10,2026-11-17T22:14:58Z,Lectura de la identidad administradora del MSP desde Secrets Manager,anexo_B2 / anexo_B3,T1528,Deteccion,ECP
+11,2026-11-17T23:40:12Z,Exfiltracion de 62 GB de respaldos hacia 203.0.113.42,anexo_B2,T1537,Deteccion,EN
+12,2026-11-18T14:02:11Z,Primeros anclajes fraudulentos en la red de trazabilidad Fabric,anexo_H,-,Deteccion,ERDL
+13,2026-11-24T02:27:36Z,Republicacion no autorizada de @trazaandina/fabric-client@2.8.1 con secretos,anexo_B1,T1195.002,Deteccion,ESS
+14,2026-11-26T14:08:51Z,El escaner del registro alerta credenciales validas en el artefacto publicado,anexo_B1,-,Deteccion,CRI
+15,2026-11-26T15:40:22Z,Un comercio aliado reporta anclajes que no reconoce,anexo_H,-,Deteccion,ERDL
+16,2026-11-26T16:19:07Z,Sesion OIDC del atacante aun vigente al momento de la notificacion del CSIRT,anexo_B2,T1078.004,Contencion,CRI

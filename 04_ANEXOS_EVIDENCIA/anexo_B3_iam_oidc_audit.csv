@@ -1,0 +1,13 @@
+timestamp_utc,identidad,operacion,recurso,resultado,ip_origen,detalle
+2026-11-06T01:37:21Z,arn:aws:iam::411527830091:role/gha-deploy-validacion,AssumeRoleWithWebIdentity,sts.amazonaws.com,Success,203.0.113.42,"Condicion de confianza: token.actions.githubusercontent.com:sub = repo:TrazaAndina/*"
+2026-11-06T01:41:04Z,role/gha-deploy-validacion,ListRoles,iam,Success,203.0.113.42,Enumeracion de 143 roles de la cuenta
+2026-11-06T02:05:17Z,role/gha-deploy-validacion,CreateRole,role/svc-observability-sync,Success,203.0.113.42,"Politica de confianza hacia cuenta externa 210994730518 ajena a la organizacion"
+2026-11-06T02:05:52Z,role/gha-deploy-validacion,AttachRolePolicy,role/svc-observability-sync,Success,203.0.113.42,Politica adjunta: arn:aws:iam::aws:policy/PowerUserAccess
+2026-11-06T02:11:33Z,role/svc-observability-sync,CreateFunction,lambda/log-retention-sync,Success,203.0.113.42,Runtime python3.12; recrea el rol si es eliminado
+2026-11-06T02:12:48Z,role/svc-observability-sync,PutRule,events/rule-retention-hourly,Success,203.0.113.42,Programacion rate(1 hour)
+2026-11-07T04:51:09Z,role/svc-observability-sync,PutBucketPolicy,s3://trazaandina-ml-training,Success,203.0.113.42,"Principal ampliado a la cuenta externa con s3:PutObject y s3:GetObject"
+2026-11-09T06:02:44Z,role/svc-observability-sync,PutRetentionPolicy,logs/aws/sagemaker/drift-monitor,Success,203.0.113.42,Retencion reducida a 1 dia
+2026-11-09T06:04:10Z,role/svc-observability-sync,StopMonitoringSchedule,sagemaker/antifraude-drift-monitor,Success,203.0.113.42,Monitoreo de deriva detenido
+2026-11-17T22:14:58Z,role/svc-observability-sync,GetSecretValue,secretsmanager/prod/fabric/admin-msp,Success,203.0.113.42,Lectura de la identidad administradora del canal de trazabilidad
+2026-11-17T23:40:12Z,role/svc-observability-sync,GetObject,s3://trazaandina-backups/dumps/,Success,203.0.113.42,62 GB transferidos hacia 203.0.113.42
+2026-11-26T16:19:07Z,role/gha-deploy-validacion,AssumeRoleWithWebIdentity,sts.amazonaws.com,Success,203.0.113.42,Sesion activa en curso al momento de la notificacion
